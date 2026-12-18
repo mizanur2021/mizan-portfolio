@@ -120,6 +120,8 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https://images.unsplash.com https://i.pravatar.cc https://*.public.blob.vercel-storage.com",
       "font-src 'self' data:",
       `connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://formsubmit.co${isDev ? " ws: wss:" : ""}`,
+      // YouTube embeds for the shop's "Watch Demo" popup
+      "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
       "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",

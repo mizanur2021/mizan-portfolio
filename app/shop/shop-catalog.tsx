@@ -119,6 +119,23 @@ function brandFor(product: ShopProduct): BrandStyle {
 const waNumber = site.whatsapp.replace(/\D/g, "");
 const wa = (text: string) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
 const taka = (n: number) => `${n.toLocaleString("en-US")}৳`;
+/** Video id from any common YouTube link (watch, youtu.be, shorts, live, embed), else null. */
+function youTubeId(url?: string): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\.|^m\./, "");
+    let id: string | null = null;
+    if (host === "youtu.be") id = u.pathname.slice(1).split("/")[0];
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      id = u.searchParams.get("v") ?? u.pathname.match(/^\/(?:shorts|live|embed)\/([^/?#]+)/)?.[1] ?? null;
+    }
+    return id && /^[\w-]{6,20}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 /** "Pro · 1 Month" or just "1 Month" */
 const planText = (p: ShopPlan) => [p.name, p.label].filter(Boolean).join(" · ");
 
@@ -294,6 +311,8 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
     `Hi Mizan! I want to buy "${product.name}" — ${planText(plan)} (${taka(plan.price)}). Is it available?`
   );
   const [showDetails, setShowDetails] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
+  const videoId = youTubeId(product.demoUrl);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -382,13 +401,12 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
               <FaWhatsapp size={14} /> Buy Now
             </a>
           )}
-          {product.demoUrl ? (
-            <a
-              href={product.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={secondaryBtn}
-            >
+          {product.demoUrl && videoId ? (
+            <button type="button" onClick={() => setShowVideo(true)} className={secondaryBtn}>
+              <PlayCircle size={14} /> Watch Demo
+            </button>
+          ) : product.demoUrl ? (
+            <a href={product.demoUrl} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
               <PlayCircle size={14} /> Watch Demo
             </a>
           ) : (
@@ -418,7 +436,18 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
                 planIdx={planIdx}
                 setPlanIdx={setPlanIdx}
                 onClose={() => setShowDetails(false)}
+                onWatchDemo={
+                  videoId
+                    ? () => {
+                        setShowDetails(false);
+                        setShowVideo(true);
+                      }
+                    : undefined
+                }
               />
+            )}
+            {showVideo && videoId && (
+              <VideoModal videoId={videoId} title={product.name} onClose={() => setShowVideo(false)} />
             )}
           </AnimatePresence>,
           document.body
@@ -430,6 +459,65 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
 const secondaryBtn =
   "flex flex-1 items-center justify-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-500/10 py-2.5 text-sm font-semibold text-sky-300 transition-colors hover:bg-sky-500/20";
 
+/* ── Demo video popup (YouTube embed, fullscreen allowed) ── */
+
+function VideoModal({ videoId, title, onClose }: { videoId: string; title: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[110] grid place-items-center bg-black/85 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} demo video`}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+        transition={{ duration: 0.2 }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-4xl"
+      >
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <p className="truncate font-display text-sm font-bold text-white sm:text-base">{title} — Demo</p>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close video"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
+          >
+            <X size={16} />
+          </button>
+        </div>
+        <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-black shadow-2xl">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            title={`${title} demo video`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute inset-0 h-full w-full"
+          />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 /* ── Details popup ── */
 
 function DetailsModal({
@@ -437,11 +525,13 @@ function DetailsModal({
   planIdx,
   setPlanIdx,
   onClose,
+  onWatchDemo,
 }: {
   product: ShopProduct;
   planIdx: number;
   setPlanIdx: (i: number) => void;
   onClose: () => void;
+  onWatchDemo?: () => void;
 }) {
   const plan = product.plans[planIdx];
   const soldOut = product.stock === "out";
@@ -561,7 +651,12 @@ function DetailsModal({
               </a>
             )}
             <div className="flex gap-2.5">
-              {product.demoUrl && (
+              {product.demoUrl && onWatchDemo && (
+                <button type="button" onClick={onWatchDemo} className={secondaryBtn}>
+                  <PlayCircle size={14} /> Watch Demo
+                </button>
+              )}
+              {product.demoUrl && !onWatchDemo && (
                 <a href={product.demoUrl} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
                   <PlayCircle size={14} /> Watch Demo
                 </a>
