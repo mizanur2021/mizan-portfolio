@@ -680,7 +680,11 @@ export function ShopCatalog({ products }: { products: ShopProduct[] }) {
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
   const filters = ["All", ...categories];
-  const visible = active === "All" ? products : products.filter((p) => p.category === active);
+  // sold-out products always go last; everything else keeps the admin's display order
+  const visible = (active === "All" ? products : products.filter((p) => p.category === active))
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => Number(a.p.stock === "out") - Number(b.p.stock === "out") || a.i - b.i)
+    .map(({ p }) => p);
 
   return (
     <>
