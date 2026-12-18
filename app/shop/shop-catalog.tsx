@@ -590,7 +590,7 @@ export function ShopCatalog({ products }: { products: ShopProduct[] }) {
   return (
     <>
       {/* trust strip */}
-      <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
         {[
           { Icon: Zap, text: "Fast delivery after payment" },
           { Icon: ShieldCheck, text: "Full validity guaranteed" },
@@ -598,16 +598,16 @@ export function ShopCatalog({ products }: { products: ShopProduct[] }) {
         ].map(({ Icon, text }) => (
           <div
             key={text}
-            className="flex items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-muted"
+            className="flex items-center gap-1.5 rounded-full border border-line bg-white/[0.02] px-3 py-1.5 text-xs text-muted"
           >
-            <Icon size={15} className="shrink-0 text-primary" />
+            <Icon size={13} className="shrink-0 text-primary" />
             {text}
           </div>
         ))}
       </div>
 
       {/* category filter */}
-      <div className="mt-10 flex flex-wrap justify-center gap-2">
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
         {filters.map((c) => (
           <button
             key={c}
@@ -624,7 +624,7 @@ export function ShopCatalog({ products }: { products: ShopProduct[] }) {
         ))}
       </div>
 
-      <motion.div layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <motion.div layout className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {visible.map((p, i) => (
             <ProductCard key={p.id} product={p} index={i} />

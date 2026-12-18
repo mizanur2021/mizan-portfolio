@@ -4,7 +4,6 @@ import Image from "next/image";
 import { ArrowLeft, ChevronRight, MessageCircle, CreditCard, PackageCheck } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { site } from "@/lib/site";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Footer } from "@/sections/footer";
 import { getShopCatalog } from "@/lib/get-shop-data";
 import { ShopCatalog } from "./shop-catalog";
@@ -63,23 +62,22 @@ export default async function ShopPage() {
         </nav>
       </header>
 
-      <main className="relative z-10 pb-20 pt-32 sm:pt-40">
+      <main className="relative z-10 pb-20 pt-24 sm:pt-28">
         <div className="container">
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center justify-center gap-1.5 text-xs text-muted">
+          <nav aria-label="Breadcrumb" className="mb-3 flex items-center justify-center gap-1.5 text-xs text-muted">
             <Link href="/" className="transition-colors hover:text-primary">Home</Link>
             <ChevronRight size={12} className="shrink-0" />
             <span className="text-white/70">Tools &amp; Subscription</span>
           </nav>
 
-          <SectionHeading
-            eyebrow="Tools & Subscription"
-            title={
-              <>
-                Premium tools, <span className="text-gradient">affordable prices</span>
-              </>
-            }
-            subtitle="The same AI, video and YouTube tools I use for client work, ready for you. Pick a plan and order on WhatsApp."
-          />
+          <div className="text-center">
+            <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+              Premium tools, <span className="text-gradient">affordable prices</span>
+            </h1>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
+              AI, video &amp; YouTube tools I use for client work. Pick a plan and order on WhatsApp.
+            </p>
+          </div>
 
           <ShopCatalog products={products} />
 
