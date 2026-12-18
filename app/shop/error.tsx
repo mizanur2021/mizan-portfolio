@@ -23,6 +23,16 @@ export default function ShopError({ error, reset }: { error: Error & { digest?: 
     <main className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
       <h1 className="font-display text-2xl font-bold">Something went wrong loading the shop</h1>
       <p className="mt-2 text-sm text-muted">Please try again — it usually works on the next try.</p>
+      {/* technical details, for debugging */}
+      <pre className="mt-4 max-w-2xl whitespace-pre-wrap break-all rounded-lg border border-line bg-white/[0.03] p-3 text-left text-[11px] text-muted/80">
+        {[
+          `${error.name}: ${error.message}`,
+          error.digest ? `digest: ${error.digest}` : "",
+          ...(error.stack ?? "").split("\n").slice(1, 5),
+        ]
+          .filter(Boolean)
+          .join("\n")}
+      </pre>
       <div className="mt-6 flex gap-3">
         <button
           onClick={() => {
