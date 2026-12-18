@@ -8,8 +8,12 @@ import { site } from "@/lib/site";
 import { navLinks } from "@/data/content";
 
 export function Footer() {
-  const go = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  // On sub-pages (e.g. /shop) the sections don't exist — fall back to the homepage anchor.
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    else window.location.href = `/#${id}`;
+  };
 
   const socials = [
     { Icon: FaYoutube, href: site.socials.youtube, label: "YouTube", color: "hover:text-red-500 hover:border-red-500/40" },
@@ -81,6 +85,12 @@ export function Footer() {
                   {l.label}
                 </button>
               ))}
+              <Link
+                href="/shop"
+                className="col-span-2 text-left text-sm font-medium text-primary transition-colors hover:opacity-80"
+              >
+                Tools &amp; Subscription
+              </Link>
             </div>
           </div>
 

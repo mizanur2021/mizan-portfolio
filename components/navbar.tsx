@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingBag } from "lucide-react";
 import { navLinks } from "@/data/content";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,15 @@ export function Navbar() {
                 </button>
               </li>
             ))}
+            <li>
+              <Link
+                href="/shop"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left text-sm font-semibold text-primary hover:bg-white/5"
+              >
+                <ShoppingBag size={15} /> Tools &amp; Subscription
+              </Link>
+            </li>
           </motion.ul>
         )}
       </AnimatePresence>

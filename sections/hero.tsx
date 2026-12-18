@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles } from "lucide-react";
+import { ArrowDown, Sparkles, ShoppingBag } from "lucide-react";
 import { roles, tools } from "@/data/content";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Particles } from "@/components/shared/particles";
 import { GridBackground } from "@/components/shared/grid-bg";
 import { useTyping } from "@/hooks/use-typing";
@@ -198,6 +199,17 @@ export function Hero() {
             <Button size="lg" variant="outline" magnetic onClick={() => go("work")}>
               View Portfolio
             </Button>
+            <Link
+              href="/shop"
+              className={buttonVariants({
+                size: "lg",
+                variant: "outline",
+                className: "border-primary/40 text-primary hover:bg-primary/10",
+              })}
+            >
+              <ShoppingBag size={18} />
+              Tools &amp; Subscription
+            </Link>
           </motion.div>
         </motion.div>
 

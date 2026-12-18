@@ -55,6 +55,12 @@ const nextConfig: NextConfig = {
         destination: `https://${CANONICAL_HOST}/:path*`,
         permanent: true,
       },
+      // Common aliases for the shop page.
+      ...["store", "tools", "subscriptions"].map((path) => ({
+        source: `/${path}`,
+        destination: "/shop",
+        permanent: false,
+      })),
       // Section-name paths -> homepage anchor (see SECTION_REDIRECTS above).
       ...Object.entries(SECTION_REDIRECTS).map(([path, anchor]) => ({
         source: `/${path}`,
