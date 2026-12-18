@@ -6,7 +6,11 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { site } from "@/lib/site";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Footer } from "@/sections/footer";
+import { getShopCatalog } from "@/lib/get-shop-data";
 import { ShopCatalog } from "./shop-catalog";
+
+// Re-generated at most hourly; admin edits revalidate it immediately.
+export const revalidate = 3600;
 
 const title = "Tools & Subscription — Premium AI, Video & YouTube Tools";
 const description =
@@ -26,7 +30,8 @@ const steps = [
   { Icon: PackageCheck, title: "Get access", text: "Receive your access quickly, with setup help if you need it." },
 ];
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const products = await getShopCatalog();
   const waUrl = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
     "Hi Mizan! I'm looking for a subscription/tool that isn't listed on your shop."
   )}`;
@@ -76,7 +81,7 @@ export default function ShopPage() {
             subtitle="The same AI, video and YouTube tools I use for client work, ready for you. Pick a plan and order on WhatsApp."
           />
 
-          <ShopCatalog />
+          <ShopCatalog products={products} />
 
           {/* how to order */}
           <section className="mx-auto mt-20 max-w-4xl">

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { put, del } from "@vercel/blob";
 import { createProject, updateProject, deleteProject, getProject, getProjects } from "@/lib/db";
-import { destroySessionCookie } from "@/lib/auth";
+import { destroySessionCookie, requireAdmin } from "@/lib/auth";
 import { projects as staticProjects, type Project } from "@/data/content";
 
 /** Thrown for validation failures we want to show the admin verbatim (never leaks internals). */
@@ -86,6 +86,7 @@ export async function saveProject(
   _prevState: SaveProjectState,
   formData: FormData
 ): Promise<SaveProjectState> {
+  await requireAdmin();
   const isEdit = formData.get("mode") === "edit";
   const existingId = formData.get("id") as string;
   const title = ((formData.get("title") as string) ?? "").trim();
@@ -148,6 +149,7 @@ export async function saveProject(
 }
 
 export async function removeProject(id: string): Promise<void> {
+  await requireAdmin();
   const project = await getProject(id);
   await deleteProject(id);
 
@@ -165,6 +167,7 @@ export async function removeProject(id: string): Promise<void> {
 
 /** One-click migration of the bundled static projects into the database. Never overwrites existing rows. */
 export async function seedFromStatic(): Promise<void> {
+  await requireAdmin();
   const existing = await getProjects();
   if (existing.length > 0) return;
 

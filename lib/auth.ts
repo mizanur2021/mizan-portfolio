@@ -2,7 +2,11 @@ import "server-only";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { SignJWT } from "jose";
 import { cookies } from "next/headers";
-import { SESSION_COOKIE, getSigningKey } from "@/lib/auth-edge";
+import {
+  SESSION_COOKIE,
+  getSigningKey,
+  verifySessionToken as verifySessionTokenInternal,
+} from "@/lib/auth-edge";
 
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
@@ -37,6 +41,18 @@ export async function createSessionCookie(): Promise<void> {
     path: "/",
     maxAge: MAX_AGE_SECONDS,
   });
+}
+
+/**
+ * Server Actions can be invoked by POSTing to any route, so the /admin
+ * middleware alone doesn't protect them — call this at the top of every
+ * admin action.
+ */
+export async function requireAdmin(): Promise<void> {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!(await verifySessionTokenInternal(token))) {
+    throw new Error("Unauthorized");
+  }
 }
 
 export async function destroySessionCookie(): Promise<void> {
