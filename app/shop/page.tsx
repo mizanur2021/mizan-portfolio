@@ -109,7 +109,11 @@ export default async function ShopPage() {
 
           <p className="mx-auto mt-8 max-w-2xl text-center text-xs text-muted/60">
             Product names and trademarks belong to their respective owners. {site.name} is not
-            affiliated with or endorsed by these companies.
+            affiliated with or endorsed by these companies. Please read the{" "}
+            <Link href="/subscription-policy" className="text-primary/80 underline-offset-2 hover:underline">
+              Subscription Policy
+            </Link>{" "}
+            before ordering.
           </p>
         </div>
       </main>

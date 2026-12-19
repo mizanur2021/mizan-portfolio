@@ -75,7 +75,7 @@ export function Footer() {
             <h3 className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted">
               Quick Links
             </h3>
-            <div className="grid grid-cols-3 gap-x-5 gap-y-3 sm:gap-x-8 sm:gap-y-3.5">
+            <div className="grid grid-cols-4 gap-x-4 gap-y-3 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-3.5">
               {navLinks.map((l) => (
                 <button
                   key={l.id}
@@ -140,10 +140,10 @@ export function Footer() {
       <div className="border-t border-line/60">
         <div className="container flex flex-col items-center justify-between gap-3 py-5 text-xs text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link href="/privacy" className="transition-colors hover:text-primary">Privacy Policy</Link>
             <Link href="/terms" className="transition-colors hover:text-primary">Terms of Use</Link>
-            <span className="text-muted/60">Designed &amp; built with ❤️ in Bangladesh</span>
+            <Link href="/subscription-policy" className="transition-colors hover:text-primary">Subscription Policy</Link>
           </div>
         </div>
       </div>
