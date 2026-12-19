@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles, ShoppingBag } from "lucide-react";
+import { ArrowDown, ArrowRight, Sparkles, ShoppingBag } from "lucide-react";
 import { roles, tools } from "@/data/content";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Particles } from "@/components/shared/particles";
@@ -192,11 +192,23 @@ export function Hero() {
             <span className="ml-0.5 inline-block h-5 w-0.5 animate-pulse bg-primary" />
           </motion.p>
 
-          <motion.div variants={item} className="mt-6 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
-            <Button size="lg" magnetic onClick={() => go("contact")}>
+          <motion.div variants={item} className="mt-6 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:gap-4">
+            <Button
+              size="lg"
+              magnetic
+              onClick={() => go("contact")}
+              className="col-span-2 w-full text-base shadow-glow sm:w-auto"
+            >
               Hire Me
+              <ArrowRight size={18} className="sm:hidden" />
             </Button>
-            <Button size="lg" variant="outline" magnetic onClick={() => go("work")}>
+            <Button
+              size="lg"
+              variant="outline"
+              magnetic
+              onClick={() => go("work")}
+              className="px-3 text-sm leading-tight sm:px-9 sm:text-base"
+            >
               View Portfolio
             </Button>
             <Link
@@ -204,10 +216,11 @@ export function Hero() {
               className={buttonVariants({
                 size: "lg",
                 variant: "outline",
-                className: "border-primary/40 text-primary hover:bg-primary/10",
+                className:
+                  "gap-1.5 border-primary/40 px-3 text-center text-sm leading-tight text-primary hover:bg-primary/10 sm:gap-2 sm:px-9 sm:text-base",
               })}
             >
-              <ShoppingBag size={18} />
+              <ShoppingBag size={18} className="shrink-0" />
               Tools &amp; Subscription
             </Link>
           </motion.div>
@@ -220,7 +233,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
-        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted transition-colors duration-200 hover:text-primary sm:bottom-8"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted transition-colors duration-200 hover:text-primary sm:bottom-8 sm:flex"
       >
         Scroll
         <ArrowDown size={16} className="animate-bounce text-primary" />

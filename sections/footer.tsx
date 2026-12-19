@@ -42,19 +42,19 @@ export function Footer() {
           <div className="flex flex-col items-center text-center sm:col-span-2 sm:items-start sm:text-left lg:col-span-1">
             <button
               onClick={() => go("home")}
-              className="flex items-center gap-2.5 font-display text-lg font-bold transition-opacity hover:opacity-80"
+              className="hidden items-center gap-2.5 font-display text-lg font-bold transition-opacity hover:opacity-80 sm:flex"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-primary shadow-glow">
                 <Image src="/logo.png" alt="Mizan logo" width={40} height={40} className="object-cover" />
               </span>
               {site.name}
             </button>
-            <p className="mt-3 max-w-[22rem] text-sm leading-relaxed text-muted sm:max-w-xs">
+            <p className="mt-3 hidden max-w-[22rem] text-sm leading-relaxed text-muted sm:block sm:max-w-xs">
               {site.description}
             </p>
 
             {/* Social icons */}
-            <div className="mt-6 flex gap-2.5">
+            <div className="flex gap-2.5 sm:mt-6">
               {socials.map(({ Icon, href, label, color }) => (
                 <a
                   key={label}
